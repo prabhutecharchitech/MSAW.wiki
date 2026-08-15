@@ -39,6 +39,7 @@ Instead of storing explicit fields for subject or course, store an indexed strin
 * 
 
 Why this is powerful: If you want to add a Title node under Topic 42, you simply create a new node with parent_id: 42 and path: '1.5.12.42.99'. The database schema never changes!
+
 ------------------------------
 ## 2. How to Handle Metrics & Cross-Analytics (The "Slicing & Dicing")
 To calculate student scores at any level of the tree efficiently, you must separate your hierarchy tree from your metrics/facts table.
