@@ -125,14 +125,14 @@ Here is exactly where each component belongs and how they link together.
 ## 1. Structural Layer: The Generic Hierarchy
 Where it goes: Relational DB (PostgreSQL / MySQL) [3, 4] 
 Your structural nodes (Subject, Course, Chapter, Topic, Title) do not get separate database tables. They live as rows inside a single, generic nodes table using the Adjacency List + Materialized Path pattern.
-
+```
 [PostgreSQL/MySQL]
   └── node_types (Subject, Course, Chapter, Topic, Title)
   └── nodes (Math, Algebra, Linear Equations, Graphing)
 
 
 * Why: This isolates your structure from changes. Adding a new structural layer like "Sub-Topic" or "Module" requires zero schema or database changes. You just insert a new row into the node_types table. [5] 
-
+```
 ------------------------------
 
 ## 2. Content Layer: Documents and Reading Material
