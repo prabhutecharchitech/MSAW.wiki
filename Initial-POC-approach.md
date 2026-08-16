@@ -12,13 +12,13 @@ The Goal: Prove that your database schema can handle a dynamic hierarchy without
 
 * Setup: Use your local Relational Database (PostgreSQL or MySQL).
 * What to build:
-   1. Create the node_types and nodes tables exactly as outlined using the ***Adjacency List + Materialized Path approach.the ***
+   1. Create the node_types and nodes tables exactly as outlined using the ***Adjacency List + Materialized Path approach.the***
 
    2. Write a script to insert mock data for a standard path: `Mathematics (Subject) > Algebra (Course) > Linear Equations (Chapter) > Graphing (Topic).`
 
-   3. ***The Test: *** Insert a brand new level called `Sub-topic` or `Exam Blueprint` under the `Topic` without changing a single column in your database structure.
+   3. ***The Test:*** Insert a brand new level called `Sub-topic` or `Exam Blueprint` under the `Topic` without changing a single column in your database structure.
 
-   4.  ***The Query: *** Write a single SQL query using `LIKE 'path.%'` to pull everything nested under the `Algebra` course.
+   4.  ***The Query:*** Write a single SQL query using `LIKE 'path.%'` to pull everything nested under the `Algebra` course.
 
 ------------------------------
 ## POC 2: The Lowest-Node Score Logger (Writes)
