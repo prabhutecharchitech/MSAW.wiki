@@ -15,7 +15,7 @@ Your current design relies on a fixed set of attributes (e.g., a topic containin
 To make the tree truly generic so you can add endless levels (Subject > Course > Chapter > Topic > Title > Sub-title), you should model your nodes generically in an RDBMS (like PostgreSQL).
 ## The Node Table (The Hierarchy)
 Every structural element is just a generic Node. You define its level using a separate NodeType lookup.
-
+```sql
 CREATE TABLE node_types (
     id SERIAL PRIMARY KEY,
     name VARCHAR(50) NOT NULL -- 'Subject', 'Course', 'Chapter', 'Topic', 'Title'
@@ -27,7 +27,7 @@ CREATE TABLE nodes (
     parent_id INT REFERENCES nodes(id), -- Adjacency List for easy CRUD
     path VARCHAR(1000) NOT NULL         -- Materialized Path for fast tree-traversal
 );
-
+```
 ## How the Materialized Path Works
 Instead of storing explicit fields for subject or course, store an indexed string of IDs representing the ancestry path.
 
