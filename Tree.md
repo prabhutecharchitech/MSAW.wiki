@@ -33,12 +33,12 @@ Instead of storing explicit fields for subject or course, store an indexed strin
 
 * 
 * Subject Node (Math): `id: 1`, `parent_id: NULL`, `path: '1'`
-* Course Node (Algebra): id: 5, parent_id: 1, path: '1.5'
-* Chapter Node (Linear Eq): id: 12, parent_id: 5, path: '1.5.12'
-* Topic Node (Graphing): id: 42, parent_id: 12, path: '1.5.12.42'
+* Course Node (Algebra): `id: 5`, `parent_id: 1`, `path: '1.5'`
+* Chapter Node (Linear Eq): `id: 12`, `parent_id: 5`, `path: '1.5.12'`
+* Topic Node (Graphing): `id: 42`, `parent_id: 12`, `path: '1.5.12.42'`
 * 
 
-Why this is powerful: If you want to add a Title node under Topic 42, you simply create a new node with parent_id: 42 and path: '1.5.12.42.99'. The database schema never changes!
+Why this is powerful: If you want to add a Title node under Topic `42`, you simply create a new node with `parent_id: 42` and `path: '1.5.12.42.99'`. The database schema never changes!
 
 ------------------------------
 ## 2. How to Handle Metrics & Cross-Analytics (The "Slicing & Dicing")
@@ -46,6 +46,7 @@ To calculate student scores at any level of the tree efficiently, you must separ
 ## The Student Scores Fact Table
 Do not attach student scores directly to the generic node table. Instead, create a flat transactional/fact table where student events are tied to the lowest level node where the action happened (e.g., the specific topic or title).
 
+```sql
 CREATE TABLE student_scores (
     id BIGSERIAL PRIMARY KEY,
     student_id INT NOT NULL,
@@ -53,16 +54,19 @@ CREATE TABLE student_scores (
     score NUMERIC(5, 2) NOT NULL,
     created_at TIMESTAMP DEFAULT NOW()
 );
+```
 
 ## Running Fast Aggregations
-Because you have the path variable in your hierarchy, aggregating data from the bottom up becomes incredibly fast using a simple LIKE query or standard joins.
-For example, to find the average score of all students for the entire Course (ID: 5), you look for any score linked to a node whose path starts with or contains 1.5:
+Because you have the `path` variable in your hierarchy, aggregating data from the bottom up becomes incredibly fast using a simple `LIKE` query or standard joins.
+For example, to find the average score of all students for the entire Course (ID: 5), you look for any score linked to a node whose path starts with or contains `1.5`:
 
+```sql
 SELECT AVG(s.score) FROM student_scores sJOIN nodes n ON s.node_id = n.idWHERE n.path LIKE '1.5.%' OR n.id = 5;
+```
 
 ------------------------------
 ## 3. The Ultimate Setup for Heavy Analytics: OLAP Flattening
-If your dataset grows to millions of rows, running standard RDBMS joins on trees slows down. For true business intelligence, slicing, and dicing, you should sync your operational data into an OLAP (Online Analytical Processing) Engine like ClickHouse, Snowflake, or AWS Redshift.
+If your dataset grows to millions of rows, running standard RDBMS joins on trees slows down. For true business intelligence, slicing, and dicing, you should sync your operational data into ***OLAP (Online Analytical Processing) Engine like ClickHouse, Snowflake, or AWS Redshift.***
 In the OLAP database, you transform your tree into a Flattened Analytics Table (Wide Table) using an automated ETL pipeline.
 
 | student_id | score | subject_id | subject_name | course_id | course_name | chapter_id | chapter_name | topic_id | topic_name | title_id | title_name |
@@ -72,11 +76,9 @@ In the OLAP database, you transform your tree into a Flattened Analytics Table (
 
 Why this is the industry standard for analytics:
 
-* 
 * No Joins Needed: The table is completely de-normalized.
-* Lightning Fast Slicing: A columnar database can calculate the average score grouped by course_name or topic_name across 100 million records in milliseconds.
-* Infinite Flexibility: If you introduce the Title level later, your ETL pipeline just appends two new columns (title_id, title_name) to this wide analytics table. Your historical queries won't break; they'll just show NULL for old records.
-* 
+* Lightning Fast Slicing: A columnar database can calculate the average score grouped by `course_name` or `topic_name` across 100 million records in milliseconds.
+* Infinite Flexibility: If you introduce the Title level later, your ETL pipeline just appends two new columns (`title_id`, `title_name`) to this wide analytics table. Your historical queries won't break; they'll just show `NULL` for old records.
 
 ------------------------------
 ## Comparing Database Types for Your Problem
@@ -91,7 +93,7 @@ Why this is the industry standard for analytics:
 ## Summary Recommendation
 
    1. Use PostgreSQL or MySQL for your main application backend. Implement the Adjacency List + Materialized Path design so your hierarchy remains completely generic and dynamic.
-   2. Store student performance data in a dedicated relational transaction table linked to node_id.
+   2. Store student performance data in a dedicated relational transaction table linked to `node_id`.
    3. If your analytics requirements scale up or require instant dashboard rendering, sync this data into a columnar OLAP database as a flat, wide table for flawless slicing and dicing.
 
 To help tailor this design, which database are you currently using, and how many total records (nodes and student score rows) do you expect to handle at peak scale?
