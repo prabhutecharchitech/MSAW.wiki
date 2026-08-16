@@ -5,6 +5,7 @@ In this setup how to handle huge records in sql, like in millions? and how to ha
 <H3>Response:</H3>
 To scale your Relational Database (OLTP) to handle millions of hierarchical nodes and student event rows without slowing down, crashing, or running into race conditions, you need to apply architectural patterns specifically designed for high-concurrency education systems.
 Here is how you handle extreme scale, concurrency, and performance isolation in this setup. [1, 2] 
+
 ------------------------------
 ## 1. Handling Millions of Records in SQL
 When tables like student_scores grow into tens or hundreds of millions of rows, traditional sequential table scanning fails. You must optimize using three primary strategies:
