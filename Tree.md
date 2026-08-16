@@ -13,7 +13,7 @@ Your current design relies on a fixed set of attributes (e.g., a topic containin
 ## 1. The Generic Data Model: Adjacency List + Materialized Path
 To make the tree truly generic so you can add endless levels (Subject > Course > Chapter > Topic > Title > Sub-title), you should model your nodes generically in an RDBMS (like PostgreSQL).
 ## The Node Table (The Hierarchy)
-Every structural element is just a generic Node. You define its level using a separate NodeType lookup.
+Every structural element is just a generic `Node`. You define its level using a separate `NodeType` lookup.
 ```sql
 CREATE TABLE node_types (
     id SERIAL PRIMARY KEY,
