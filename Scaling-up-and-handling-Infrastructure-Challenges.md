@@ -23,6 +23,7 @@ Standard indexes are not enough. You must build indexes tailored to your specifi
 
 ## Data Archiving Strategy
 Move historic, finalized data out of your primary operational tables. Once a semester or school year ends, move those raw records to a cold-storage warehouse or your OLAP engine, keeping only active student data in the primary transactional database. [8] 
+
 ------------------------------
 ## 2. Eliminating Race Conditions
 Race conditions typically happen when two overlapping requests try to modify the same structural tree position, or when multiple submissions try to update a student's aggregate grade or status simultaneously. [9] 
