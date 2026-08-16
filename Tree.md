@@ -1,5 +1,6 @@
 The best approach to implement a highly scalable, generic, and analytically flexible hierarchy is a hybrid architecture: use a Relational Database Management System (RDBMS) with an Adjacency List + Materialized Path pattern for standard operations, and offload analytics to a Columnar/OLAP Database (like ClickHouse or Snowflake) using flattened tables or star schemas.
 While Graph Databases (Node-based DBs) excel at traversing deep relationships, they are generally not optimal for heavy analytical aggregations (like calculating the average score of 100,000 students across a course). Relational and OLAP databases handle slicing, dicing, and mass aggregation much more efficiently. [1, 2, 3] 
+
 ------------------------------
 ## Why Your Current Approach Falls Short
 Your current design relies on a fixed set of attributes (e.g., a topic containing explicitly [subject, course, chapter]). This creates two massive roadblocks:
@@ -38,6 +39,7 @@ Instead of storing explicit fields for subject or course, store an indexed strin
 * 
 
 Why this is powerful: If you want to add a Title node under Topic 42, you simply create a new node with parent_id: 42 and path: '1.5.12.42.99'. The database schema never changes!
+
 ------------------------------
 ## 2. How to Handle Metrics & Cross-Analytics (The "Slicing & Dicing")
 To calculate student scores at any level of the tree efficiently, you must separate your hierarchy tree from your metrics/facts table.
