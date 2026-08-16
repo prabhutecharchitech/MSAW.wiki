@@ -106,4 +106,4 @@ To help tailor this design, ***which database*** are you currently using, and **
 [2] [https://www.getgalaxy.io](https://www.getgalaxy.io/articles/top-10-graph-database-use-cases)
 [3] [https://www.falkordb.com](https://www.falkordb.com/blog/graph-database-explained/)
 
-============================================================================================
+***********************************************************************************************
