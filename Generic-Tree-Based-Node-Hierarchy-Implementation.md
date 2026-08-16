@@ -256,7 +256,7 @@ If an administrator changes the tree structure (e.g., moving a Chapter from Cour
 ------------------------------
 ## 3. Separating Read and Write Issues (CQRS Pattern)
 To ensure that heavy analytical reading (teachers generating reports) never blocks fast writing (thousands of students submitting answers at the same time), you must physically separate your Read and Write infrastructures. [18] 
-
+```
                   ┌──────────────────────┐
                   │  Application Server  │
                   └──────┬────────┬──────┘
@@ -276,7 +276,7 @@ To ensure that heavy analytical reading (teachers generating reports) never bloc
 │      OLAP Database        │
 │  (ClickHouse/Snowflake)   │◀── Heavy Analytics / Slicing & Dicing
 └───────────────────────────┘
-
+```
 ## Step 1: Read-Only Database Replicas
 Set up your Relational Database with a Primary-Replica configuration. [19] 
 
