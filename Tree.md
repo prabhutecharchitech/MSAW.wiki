@@ -32,7 +32,7 @@ CREATE TABLE nodes (
 Instead of storing explicit fields for subject or course, store an indexed string of IDs representing the ancestry path.
 
 * 
-* Subject Node (Math): id: 1, parent_id: NULL, path: '1'
+* Subject Node (Math): `id: 1`, `parent_id: NULL`, `path: '1'`
 * Course Node (Algebra): id: 5, parent_id: 1, path: '1.5'
 * Chapter Node (Linear Eq): id: 12, parent_id: 5, path: '1.5.12'
 * Topic Node (Graphing): id: 42, parent_id: 12, path: '1.5.12.42'
