@@ -47,11 +47,11 @@ The Goal: Prove that you can easily roll up student performance scores to higher
 ------------------------------
 ## Why this approach works
 
-*  ***No infrastructure overhead: *** You can do all three POCs entirely on your local machine using Docker without paying for any cloud infrastructure or setting up production read-replicas yet.
-*  ***Clear progression: *** POC 1 proves your dynamic tree works. POC 2 handles how data enters the system. POC 3 proves how cleanly you can read and analyze that data.
+*  ***No infrastructure overhead:*** You can do all three POCs entirely on your local machine using Docker without paying for any cloud infrastructure or setting up production read-replicas yet.
+*  ***Clear progression:*** POC 1 proves your dynamic tree works. POC 2 handles how data enters the system. POC 3 proves how cleanly you can read and analyze that data.
 
 Once you see these three parts running successfully on your machine, you will have the architectural blueprints and the confidence to start writing production code.
-Which of these three pieces feels like the biggest technical hurdle for you right now, and would you like the  ***exact SQL setup script *** for that specific POC to get started?
+Which of these three pieces feels like the biggest technical hurdle for you right now, and would you like the  ***exact SQL setup script*** for that specific POC to get started?
 
 [1] [[https://www.instagram.com](https://www.instagram.com/reel/DZ521CiIIr7/)](https://www.instagram.com/reel/DZ521CiIIr7/)
 [2] [[https://www.visily.ai](https://www.visily.ai/blog/proof-of-concept)](https://www.visily.ai/blog/proof-of-concept)
