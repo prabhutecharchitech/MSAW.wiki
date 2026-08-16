@@ -23,7 +23,7 @@ The Goal: Prove that you can log student performance efficiently at scale using 
 
 * Setup: The same relational database from POC 1.
 * What to build:
-1. Create a simple student_scores table linked to your generic nodes.id using a compound index on (node_id, student_id).
+   1. Create a simple student_scores table linked to your generic nodes.id using a compound index on (node_id, student_id).
    2. Write a short script in your preferred programming language that acts as an "append-only" logger. Simulate a student taking a quiz multiple times by inserting a new row for each attempt.
    3. The Query: Write a query that fetches only the latest score for a specific student on a specific topic using ORDER BY created_at DESC LIMIT 1.
 
