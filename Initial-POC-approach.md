@@ -4,6 +4,7 @@ As you can see this is a huge work as whole... what the first few POCs I should 
 
 <H3>Response:</H3>
 It is completely normal to feel overwhelmed by an architecture of this scale. Trying to build the entire system at once is a recipe for getting stuck. [1] 
+
 To gain immediate momentum and confidence, you should build three isolated, bite-sized Proof of Concepts (POCs). Each POC should take no more than a couple of days and focuses on proving one core high-risk assumption. [2] 
 
 ------------------------------
