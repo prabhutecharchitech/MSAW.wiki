@@ -177,7 +177,7 @@ Running real-time averages or sorting performance across entire courses inside P
 
 ------------------------------
 ## Comprehensive Data Map Architecture
-
+```
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
 │                              RELATIONAL DATABASE (OLTP)                                │
 │                     (Handles Core App Logic, CRUD, and Tree Structure)                 │
@@ -197,7 +197,7 @@ Running real-time averages or sorting performance across entire courses inside P
 │ 3. Flat Analytics Table                                                                │
 │    • columns: [student_id, score, subject_name, course_name, chapter_name, topic_name] │
 └────────────────────────────────────────────────────────────────────────────────────────┘
-
+```
 To help map out the precise fields for your database tables, what format are your reading documents currently stored in (e.g., Markdown, HTML, PDFs?), and do your assessments live inside the document content itself, or are they managed as separate entities?
 
 [1] [[https://pravin-hub-rgb.github.io](https://pravin-hub-rgb.github.io/BCA/resources/sem6/dw_dm/unit2/index.html)](https://pravin-hub-rgb.github.io/BCA/resources/sem6/dw_dm/unit2/index.html)
