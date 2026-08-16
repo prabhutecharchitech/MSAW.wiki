@@ -138,13 +138,13 @@ Your structural nodes (Subject, Course, Chapter, Topic, Title) do not get separa
 ## 2. Content Layer: Documents and Reading Material
 Where it goes: Hybrid — Metadata in Relational DB, Heavy Content in NoSQL or Cloud Object Storage.
 Do not store heavy document data, HTML, or large text blobs directly inside your generic nodes table. This keeps tree traversal and indexing lightning-fast. Instead, link content to the nodes using a polymorphic or specialized schema.
-
+```
 [PostgreSQL/MySQL]                 [MongoDB / AWS S3 / PostgreSQL JSONB]
   └── nodes (id: 42)  ─────────┐
                                │ (linked via node_id)
   └── node_contents ───────────┴──> Stores: document_body, media_urls, 
      (metadata, versioning)                attachments, reading_time
-
+```
 ## Storage Strategy Options:
 
 * Option A (Highly Recommended): Store document metadata (author, version, publishing status, title) in a node_contents table in your Relational DB, and store the actual heavy content body in a Document DB (MongoDB) or as a JSON/Markdown file in Cloud Object Storage (AWS S3 / Google Cloud Storage).
