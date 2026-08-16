@@ -134,6 +134,7 @@ Your structural nodes (Subject, Course, Chapter, Topic, Title) do not get separa
 * Why: This isolates your structure from changes. Adding a new structural layer like "Sub-Topic" or "Module" requires zero schema or database changes. You just insert a new row into the node_types table. [5] 
 
 ------------------------------
+
 ## 2. Content Layer: Documents and Reading Material
 Where it goes: Hybrid — Metadata in Relational DB, Heavy Content in NoSQL or Cloud Object Storage.
 Do not store heavy document data, HTML, or large text blobs directly inside your generic nodes table. This keeps tree traversal and indexing lightning-fast. Instead, link content to the nodes using a polymorphic or specialized schema.
