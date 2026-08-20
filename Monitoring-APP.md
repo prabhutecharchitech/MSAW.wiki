@@ -25,7 +25,7 @@ Tracks whether students are actively using the application or falling behind. [4
 ------------------------------
 ## 📝 Academic Progress & Assessment
 Helps teachers and administrators evaluate learning outcomes and test quality. [10, 11, 12] 
-
+```
 +------------------------+------------------------------------+---------------------------------------+
 
 | Monitoring Focus       | Key Metric                         | Operational Purpose                   |
@@ -46,8 +46,9 @@ Helps teachers and administrators evaluate learning outcomes and test quality. [
 | Participation          | Completion Timeline                | Tracks how many students submit       |
 |                        |                                    | assignments before the deadline.      |
 +------------------------+------------------------------------+---------------------------------------+
-
+```
 ------------------------------
+
 ## 💬 Communication & Classroom Health
 Monitors the chat and messaging features to ensure active, safe, and productive classrooms. [13, 14, 15, 16, 17] 
 
