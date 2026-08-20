@@ -277,6 +277,7 @@ Imagine a classroom of 40 students taking a timed, high-stakes final exam on you
 * The developer looks at regular crash logs (like Crashlytics) but sees zero crashes because the app didn't close—it is just stuck. [1, 2] 
 
 This is where standard error loggers fail, and Datadog and LogRocket shine. They provide Observability (understanding why something is broken by looking at the entire system from the user's screen down to the database). [3] 
+
 ------------------------------
 ## 1. LogRocket: The Frontend Time Machine
 LogRocket acts as a digital DVR for your frontend application. It records exactly what the user saw and did, alongside the technical logs under the hood. [4, 5, 6] 
