@@ -383,6 +383,7 @@ tracer.init({
 For a scaling education platform, the industry best practice is Integration.
 You configure LogRocket to send its Session URL to Datadog. When a developer finds a slow trace inside Datadog, they click a link that opens the exact LogRocket video replay of the student experiencing that slowdown. This provides a complete, unified view from the student's eyes down to the physical server hardware.
 ------------------------------
+
 If you'd like to dive deeper into this setup, let me know:
 
 * Would you like to map out a Data Privacy Strategy to mask sensitive student grades and names from these tracking tools?
