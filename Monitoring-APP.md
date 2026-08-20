@@ -281,14 +281,14 @@ This is where standard error loggers fail, and Datadog and LogRocket shine. They
 ------------------------------
 ## 1. LogRocket: The Frontend Time Machine
 LogRocket acts as a digital DVR for your frontend application. It records exactly what the user saw and did, alongside the technical logs under the hood. [4, 5, 6] 
-
+```
 +-------------------------------------------------------------------------+
 |                                LOGROCKET                                |
 |  [Session Replay] ----> Video-like reconstruction of user clicks        |
 |  [Network Monitor] ---> Tracks exact JSON payload sent/received         |
 |  [Console Logs] ------> Captures console.error() and Redux/State changes|
 +-------------------------------------------------------------------------+
-
+```
 ## How it Solves the Scenario
 Instead of trying to guess what the student clicked, LogRocket allows the developer to look up the specific student's session and watch a Session Replay. [7] 
 The developer sees:
@@ -299,7 +299,7 @@ The developer sees:
 
 ## How it is Implemented
 LogRocket is initialized at the absolute root entry point of your frontend application (e.g., index.js or App.tsx).
-
+```javascript
 import LogRocket from 'logrocket';
 // Initialize LogRocket with your App ID
 LogRocket.init('your-org/learning-app');
@@ -310,7 +310,7 @@ LogRocket.identify('student_user_9921', {
   role: 'student',
   activeClassroom: 'Grade_10_Math'
 });
-
+```
 ## How it Tracks Data
 
 * DOM Mutation Tracking: It does not record an actual video file (which would kill battery and data). Instead, it tracks changes to the HTML structure (DOM) and reconstructs the screen exactly as it appeared.
@@ -320,14 +320,14 @@ LogRocket.identify('student_user_9921', {
 
 ## 2. Datadog: The Full-Stack Engine Room
 While LogRocket owns the frontend, Datadog owns the entire infrastructure. It links frontend actions directly to backend servers, databases, third-party APIs, and cloud hosting. [8] 
-
+```
 +-------------------------------------------------------------------------+
 |                                DATADOG                                  |
 |  [RUM] ---------------> Real User Monitoring (Frontend performance)     |
 |  [APM & Tracing] -----> Follows a request from App -> Backend -> DB     |
 |  [Log Management] ----> Aggregates CPU, memory, and raw server logs     |
 +-------------------------------------------------------------------------+
-
+```
 ## How it Solves the Scenario
 In our exam scenario, Datadog uses APM (Application Performance Monitoring) and Distributed Tracing. [9, 10, 11, 12] 
 When the student clicks "Submit Quiz," Datadog generates a unique Trace ID. If the request gets stuck, the developer opens Datadog and sees a visual timeline:
@@ -341,7 +341,7 @@ Datadog instantly proves that the problem is a database bottleneck, not a bug in
 ## How it is Implemented
 Datadog requires a two-part implementation to connect the dots: [14] 
 1. The Frontend (RUM SDK):
-
+```javascript
 import { datadogRum } from '@datadog/browser-rum';
 
 datadogRum.init({
@@ -355,16 +355,16 @@ datadogRum.init({
     trackUserInteractions: true,
     allowedTracingUrls: ["https://learningapp.com"] // Connects frontend to backend traces
 });
-
+```
 2. The Backend (Example: Node.js/Express APM):
 Must be imported at the very top of your backend server code, before any other database or framework libraries are loaded.
-
+```javascript
 // Must be line 1import tracer from 'dd-trace';
 tracer.init({
   service: 'classroom-backend-api',
   env: 'production'
 });
-
+```
 ## How it Tracks Data
 
 * Distributed Tracing: It injects a hidden header (like x-datadog-trace-id) into every network request. Every server, database, or microservice that handles the request passes this header along, creating an unbroken chain of tracking.
