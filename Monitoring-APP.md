@@ -98,6 +98,7 @@ How are all these error under differnt categories going to be handled? what is p
 ### Response
 To manage these distinct types of failures without ruining the classroom experience, modern software engineering uses a layered defense strategy. The goal is containment: a failure in one isolated piece of code should never bring down the entire app for a student or teacher.
 Here is the industry-standard strategy for classifying, catching, and handling each of your five error categories. [1] 
+
 ------------------------------
 
 ## 🏛️ The Architecture Overview
